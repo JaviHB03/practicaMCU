@@ -1,0 +1,22 @@
+;Practica MCU
+;Programa que encienda y mantenga encendido un LED
+;Luis Javier Hdez Bta
+    #include <xc.inc>
+
+    ORG 0x00
+    GOTO INICIO
+
+PSECT code, class=CODE, delta=2
+
+INICIO:
+    CLRF PORTB       ; Registro PORTB = 0   → LEDs apagados
+    CLRF ANSEL       ; Registro ANSEL = 0   → Pines digitales
+    CLRF ANSELH      ; Registro ANSELH = 0  → Pines digitales
+    CLRF TRISB       ; Registro TRISB = 0   → Puerto B como salida
+
+    BSF PORTB, 0       ; Encender LED en RB0
+
+LOOP:
+    GOTO LOOP
+
+    END
